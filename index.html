@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINUS Bekasi Food - Cafetaria Digital Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        binusYellow: '#FACC15',
+                        binusDark: '#111827',
+                        bgLight: '#F9FAFB'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .page { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .page.active { display: block; opacity: 1; animation: fadeIn 0.3s ease-out; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-bgLight text-gray-800 font-sans min-h-screen selection:bg-binusYellow selection:text-binusDark">
+
+    <nav id="desktopNav" class="hidden md:flex glass-nav shadow-sm p-4 sticky top-0 z-50 justify-between items-center px-10 border-b border-gray-100">
+        <div class="flex items-center space-x-3 cursor-pointer hover:opacity-80 transition" onclick="app.navigate('home')">
+            <div class="w-10 h-10 bg-binusYellow rounded-xl flex items-center justify-center font-bold text-binusDark shadow-sm">
+                <i class="fa-solid fa-burger"></i>
+            </div>
+            <div>
+                <h1 class="font-black text-xl text-binusDark leading-none">BINUS Bekasi Food</h1>
+                <p class="text-xs text-gray-500 font-medium mt-1">Cafetaria Digital Hub</p>
+            </div>
+        </div>
+        <div class="flex space-x-8 font-bold items-center text-gray-500">
+            <button onclick="app.navigate('home')" class="nav-desktop-btn hover:text-binusDark transition" data-target="home">Home</button>
+            <button onclick="app.navigate('tracking')" class="nav-desktop-btn hover:text-binusDark transition" data-target="tracking">Orders</button>
+            <button onclick="app.navigate('cart')" class="nav-desktop-btn relative hover:text-binusDark transition" data-target="cart">
+                <i class="fa-solid fa-cart-shopping text-xl"></i>
+                <span id="cartBadgeDesktop" class="absolute -top-2 -right-3 bg-red-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full hidden shadow-sm border-2 border-white">0</span>
+            </button>
+            <button onclick="app.navigate('profile')" class="nav-desktop-btn hover:text-binusDark transition" data-target="profile">
+                <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-sm overflow-hidden border border-gray-300">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <div id="appContainer" class="pb-28 md:pb-10 pt-4 md:pt-8 px-4 md:px-10 max-w-7xl mx-auto">
+        
+        <div id="page-login" class="page max-w-md mx-auto mt-10 md:mt-20">
+            <div class="text-center mb-10 animate-slide-up">
+                <div class="w-24 h-24 bg-binusDark rounded-3xl mx-auto mb-6 shadow-xl flex items-center justify-center transform rotate-3">
+                    <i class="fa-solid fa-qrcode text-5xl text-binusYellow transform -rotate-3"></i>
+                </div>
+                <h1 class="text-4xl font-black text-binusDark mb-2 tracking-tight">BINUS Bekasi</h1>
+                <p class="text-gray-500 font-medium tracking-wide">Cafeteria Digital Hub</p>
+            </div>
+            
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100 animate-slide-up" style="animation-delay: 0.1s;">
+                <h2 class="text-xl font-black mb-6 text-center border-b border-gray-50 pb-6 text-gray-800">Login with BINUSIAN ID</h2>
+                <div class="mb-5">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">NIM / Student ID</label>
+                    <div class="relative group">
+                        <i class="fa-regular fa-id-card absolute left-4 top-3.5 text-gray-400 group-focus-within:text-binusYellow transition-colors"></i>
+                        <input type="text" id="loginNim" value="2902702593" class="w-full pl-12 pr-4 py-3.5 border border-gray-200 rounded-xl focus:ring-4 focus:ring-yellow-100 focus:border-binusYellow outline-none transition-all bg-gray-50 focus:bg-white font-medium">
+                    </div>
+                </div>
+                <div class="mb-8">
+                    <div class="flex justify-between mb-2">
+                        <label class="block text-sm font-bold text-gray-700">Password</label>
+                        <a href="#" class="text-sm text-yellow-600 font-bold hover:underline">Forgot?</a>
+                    </div>
+                    <div class="relative group">
+                        <i class="fa-solid fa-lock absolute left-4 top-3.5 text-gray-400 group-focus-within:text-binusYellow transition-colors"></i>
+                        <input type="password" id="loginPass" value="softwareengineering" class="w-full pl-12 pr-4 py-3.5 border border-gray-200 rounded-xl focus:ring-4 focus:ring-yellow-100 focus:border-binusYellow outline-none transition-all bg-gray-50 focus:bg-white font-medium">
+                    </div>
+                </div>
+                <button onclick="app.login()" class="w-full bg-binusYellow text-binusDark font-black py-4 rounded-xl hover:bg-yellow-400 hover:shadow-lg hover:-translate-y-0.5 transition-all flex justify-center items-center text-lg active:scale-95">
+                    Login <i class="fa-solid fa-arrow-right-to-bracket ml-3"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="page-home" class="page">
+            <div class="md:hidden flex justify-between items-center mb-8 animate-fade-in">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center shadow-sm border border-gray-200 overflow-hidden">
+                        <img id="homeAvatarImg" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sultan" alt="Avatar" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 font-bold tracking-wider uppercase mb-0.5">Welcome back,</p>
+                        <h1 class="font-black text-2xl leading-tight text-binusDark" id="homeUserName">Sultan</h1>
+                    </div>
+                </div>
+                <button class="w-10 h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center text-gray-600 shadow-sm relative">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+            </div>
+
+            <div class="relative mb-6 max-w-3xl mx-auto md:mx-0 animate-slide-up">
+                <i class="fa-solid fa-magnifying-glass absolute left-5 top-4.5 text-gray-400 text-lg"></i>
+                <input type="text" id="searchInput" onkeyup="app.handleSearch()" placeholder="Search for ayam geprek, ramen, coffee..." class="w-full bg-white border border-gray-200 pl-14 pr-4 py-4 rounded-2xl shadow-sm focus:outline-none focus:ring-4 focus:ring-yellow-100 focus:border-binusYellow text-base font-medium transition-all">
+            </div>
+
+            <div class="flex space-x-3 overflow-x-auto hide-scrollbar mb-10 pb-2 animate-slide-up" style="animation-delay: 0.1s;">
+                <button onclick="app.setFilter('All')" id="filter-All" class="filter-btn bg-binusDark text-white px-6 py-3 rounded-xl text-sm font-bold shadow-md whitespace-nowrap transition-all">All Stalls</button>
+                <button onclick="app.setFilter('Promo')" id="filter-Promo" class="filter-btn bg-white border border-gray-200 px-6 py-3 rounded-xl text-sm font-bold text-gray-600 shadow-sm hover:bg-gray-50 whitespace-nowrap transition-all"><i class="fa-solid fa-tag text-red-500 mr-2"></i>Promos</button>
+                <button onclick="app.setFilter('Halal')" id="filter-Halal" class="filter-btn bg-white border border-gray-200 px-6 py-3 rounded-xl text-sm font-bold text-gray-600 shadow-sm hover:bg-gray-50 whitespace-nowrap transition-all"><i class="fa-solid fa-certificate text-green-600 mr-2"></i>Halal</button>
+                <button onclick="app.setFilter('Top Rated')" id="filter-Top Rated" class="filter-btn bg-white border border-gray-200 px-6 py-3 rounded-xl text-sm font-bold text-gray-600 shadow-sm hover:bg-gray-50 whitespace-nowrap transition-all">⭐ 4.5+</button>
+                <button onclick="app.setFilter('Fast')" id="filter-Fast" class="filter-btn bg-white border border-gray-200 px-6 py-3 rounded-xl text-sm font-bold text-gray-600 shadow-sm hover:bg-gray-50 whitespace-nowrap transition-all"><i class="fa-solid fa-bolt text-yellow-500 mr-2"></i>< 15 Mins</button>
+            </div>
+
+            <div class="mb-10 animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="bg-gradient-to-r from-binusDark to-gray-800 rounded-3xl p-6 md:p-8 flex items-center justify-between shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-binusYellow rounded-full blur-3xl opacity-20"></div>
+                    <div class="relative z-10 text-white">
+                        <span class="bg-red-500 text-white text-[10px] font-black px-2 py-1 rounded-md uppercase tracking-wider mb-3 inline-block">Limited Offer</span>
+                        <h2 class="text-2xl md:text-3xl font-black mb-2">Diskon 20% Pakai QRIS!</h2>
+                        <p class="text-gray-300 text-sm md:text-base font-medium max-w-xs">Gunakan kode <span class="text-binusYellow font-black">HIMTI2026</span> saat checkout.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-end mb-6">
+                <h2 class="text-2xl font-black text-binusDark">Explore Stalls <span id="stallCount" class="text-gray-400 text-lg font-medium ml-2"></span></h2>
+            </div>
+
+            <div id="stallGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 pb-4">
+                </div>
+            
+            <div id="emptyStallState" class="hidden py-12 text-center">
+                <i class="fa-solid fa-face-frown-open text-5xl text-gray-300 mb-4"></i>
+                <h3 class="text-lg font-bold text-gray-600">No stalls found</h3>
+                <p class="text-sm text-gray-400">Try adjusting your search or filters.</p>
+            </div>
+        </div>
+
+        <div id="page-stall" class="page max-w-4xl mx-auto">
+            <button onclick="app.navigate('home')" class="mb-6 bg-white px-5 py-2.5 rounded-xl shadow-sm border border-gray-200 hover:bg-gray-50 hover:shadow transition font-bold text-sm flex items-center w-max">
+                <i class="fa-solid fa-arrow-left mr-3"></i> Back to Explore
+            </button>
+            
+            <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm border border-gray-100 mb-8 animate-slide-up">
+                <div class="h-56 md:h-72 relative bg-gray-900">
+                    <img id="stallDetailImg" src="" class="w-full h-full object-cover opacity-60" alt="Stall Cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-binusDark via-binusDark/40 to-transparent"></div>
+                    <div class="absolute bottom-6 md:bottom-8 left-6 md:left-8 text-white w-full pr-8">
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span id="stallDetailRating" class="bg-binusYellow px-2.5 py-1 rounded-md text-xs font-black text-binusDark shadow-sm"></span>
+                            <span id="stallDetailTime" class="bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-md text-xs font-bold text-white border border-white/20"></span>
+                            <span id="stallDetailTags" class="hidden md:inline-block bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-md text-xs font-bold text-white border border-white/20"></span>
+                        </div>
+                        <h1 id="stallDetailName" class="text-3xl md:text-4xl font-black mb-2 tracking-tight"></h1>
+                        <p id="stallDetailDesc" class="text-sm md:text-base text-gray-300 font-medium max-w-xl line-clamp-2"></p>
+                    </div>
+                </div>
+                
+                <div class="p-6 md:p-8">
+                    <div class="flex space-x-6 border-b border-gray-100 mb-6 pb-4 overflow-x-auto hide-scrollbar">
+                        <button class="font-black text-binusDark border-b-2 border-binusDark pb-4 -mb-4 whitespace-nowrap">Menu Items</button>
+                    </div>
+                    <div id="menuList" class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                        </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-cart" class="page max-w-5xl mx-auto pb-24 md:pb-0">
+            <div class="flex items-center justify-between mb-8 pb-4">
+                <div class="flex items-center">
+                    <button onclick="app.navigate('home')" class="mr-4 w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 hover:bg-gray-50 transition shadow-sm"><i class="fa-solid fa-arrow-left text-gray-600"></i></button>
+                    <h1 class="text-2xl md:text-3xl font-black text-binusDark">Secure Checkout</h1>
+                </div>
+                <button onclick="app.clearCart()" class="text-sm font-bold text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-lg transition">Clear All</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-yellow-50/50 border border-yellow-200/60 rounded-2xl p-5 flex items-start space-x-4 animate-slide-up">
+                        <div class="bg-white p-3 rounded-full shadow-sm mt-1"><i class="fa-solid fa-location-dot text-binusYellow text-xl"></i></div>
+                        <div class="flex-1">
+                            <span class="bg-binusDark text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-wider mb-2 inline-block">Pick-up Location</span>
+                            <h3 class="font-bold text-lg text-binusDark">BINUS Bekasi Cafeteria</h3>
+                            <p class="text-sm text-gray-600 font-medium">Lantai Dasar, Gedung Utama Kampus Bekasi</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-8 animate-slide-up" style="animation-delay: 0.1s;">
+                        <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+                            <h2 class="font-black text-xl text-binusDark">Your Order</h2>
+                            <span id="cartItemCount" class="bg-gray-100 text-gray-600 text-xs font-bold px-3 py-1 rounded-full">0 Items</span>
+                        </div>
+                        <div id="cartItemsList" class="space-y-5 max-h-64 overflow-y-auto pr-2">
+                            </div>
+                        
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <label class="block text-sm font-bold text-gray-700 mb-2"><i class="fa-regular fa-comment-dots mr-2 text-gray-400"></i>Order Notes (Optional)</label>
+                            <!-- Ganti <input> menjadi <textarea> agar teks panjang turun ke baris baru dan kotak bisa di-resize -->
+                            <textarea rows="3" placeholder="e.g. Sambalnya dipisah ya mas, jangan terlalu pedas." class="w-full bg-gray-50 border border-gray-200 px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-100 focus:border-binusYellow text-sm transition resize-y"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1 animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 sticky top-28">
+                        <h2 class="font-black text-xl mb-6 text-binusDark">Payment Summary</h2>
+                        
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-sm font-bold text-gray-700">Payment Method</span>
+                            </div>
+                            <button onclick="app.showPaymentModal()" class="w-full border border-gray-200 hover:border-binusYellow rounded-xl p-4 flex items-center justify-between group transition-all">
+                                <div class="flex items-center space-x-3" id="selectedPaymentDisplay">
+                                    <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center text-green-600"><i class="fa-solid fa-qrcode text-xl"></i></div>
+                                    <div class="text-left">
+                                        <h3 class="font-bold text-sm text-binusDark">QRIS / E-Wallet</h3>
+                                        <p class="text-[10px] text-gray-500 font-medium">Scan to pay instantly</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-binusYellow transition"></i>
+                            </button>
+                        </div>
+
+                        <div class="mb-6 relative">
+                            <input type="text" id="promoInput" placeholder="Promo Code" class="w-full border border-gray-200 pl-4 pr-20 py-3 rounded-xl focus:outline-none focus:border-binusYellow text-sm font-bold uppercase placeholder-normal placeholder-gray-400">
+                            <button onclick="app.applyPromo()" class="absolute right-2 top-2 bottom-2 bg-gray-100 hover:bg-gray-200 text-binusDark font-bold text-xs px-4 rounded-lg transition">Apply</button>
+                        </div>
+                        <div id="promoMessage" class="text-xs font-bold text-green-500 mt-2 hidden mb-4"><i class="fa-solid fa-check-circle mr-1"></i> Promo applied!</div>
+
+                        <div class="space-y-3 text-sm text-gray-600 mb-6 font-medium border-t border-gray-100 pt-6">
+                            <div class="flex justify-between"><span>Subtotal</span><span id="summarySubtotal" class="font-bold text-binusDark">Rp 0</span></div>
+                            <div class="flex justify-between"><span>Platform Fee</span><span class="font-bold text-binusDark" id="summaryFee">Rp 2.000</span></div>
+                            <div id="discountRow" class="flex justify-between text-green-500 hidden"><span>Discount</span><span id="summaryDiscount" class="font-bold">- Rp 0</span></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-end font-black text-2xl mt-4 border-t border-gray-100 pt-6 text-binusDark mb-8">
+                            <span class="text-base font-bold text-gray-500 mb-1">Total Bill</span>
+                            <span id="summaryTotal" class="text-3xl text-binusYellow drop-shadow-sm">Rp 0</span>
+                        </div>
+                        
+                        <button onclick="app.processCheckout()" id="checkoutBtn" class="w-full bg-binusDark text-white font-black py-4 rounded-xl shadow-lg hover:bg-gray-800 hover:-translate-y-0.5 transition-all text-lg flex justify-center items-center group active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Place Order <i class="fa-solid fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <p class="text-center text-[10px] text-gray-400 font-medium mt-4">By placing order, you agree to our Terms & Conditions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-tracking" class="page max-w-3xl mx-auto mt-2">
+            
+            <div id="trackingEmptyState" class="py-24 text-center animate-fade-in">
+                <div class="w-32 h-32 bg-gray-50 rounded-full mx-auto flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-receipt text-6xl text-gray-300"></i>
+                </div>
+                <h2 class="text-2xl font-black text-binusDark mb-2 tracking-tight">No Active Orders</h2>
+                <p class="text-gray-500 font-medium mb-8 max-w-sm mx-auto">Looks like you haven't ordered anything yet. Let's explore some delicious food!</p>
+                <button onclick="app.navigate('home')" class="bg-binusYellow text-binusDark font-black py-3.5 px-8 rounded-xl hover:shadow-lg transition-all active:scale-95">Explore Menu</button>
+            </div>
+
+            <div id="trackingActiveState" class="hidden">
+                <div class="text-center mb-10">
+                    <span class="bg-gray-100 text-gray-500 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest mb-4 inline-block">Order Status</span>
+                    <h2 id="displayOrderId" class="text-4xl md:text-5xl font-black text-binusDark mb-4 tracking-tighter">#BKZ-XXXX</h2>
+                    
+                    <div id="trackingTimer" class="inline-flex items-center bg-yellow-50 border border-yellow-200 text-yellow-700 font-black px-6 py-3 rounded-full text-sm md:text-base shadow-sm transition-all duration-300">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-gray-100 mb-8 relative z-0 overflow-hidden">
+                    <div class="flex justify-between items-center relative z-10 px-2 md:px-6">
+                        <div class="absolute top-6 left-[15%] right-[15%] h-1.5 bg-gray-100 -z-10 rounded-full"></div>
+                        <div id="progressLine" class="absolute top-6 left-[15%] w-[0%] h-1.5 bg-binusYellow -z-10 rounded-full transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(250,204,21,0.5)]"></div>
+
+                        <div class="flex flex-col items-center">
+                            <div id="stepPlaced" class="w-12 h-12 rounded-full bg-binusDark text-white flex items-center justify-center shadow-lg mb-3 ring-4 ring-white transition-all"><i class="fa-solid fa-check"></i></div>
+                            <span class="text-xs md:text-sm font-bold text-binusDark">Placed</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div id="stepPreparing" class="w-12 h-12 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mb-3 ring-4 ring-white transition-all duration-500"><i class="fa-solid fa-fire-burner"></i></div>
+                            <span id="textPreparing" class="text-xs md:text-sm font-bold text-gray-400 transition-colors duration-500">Preparing</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div id="stepReady" class="w-12 h-12 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mb-3 ring-4 ring-white transition-all duration-500"><i class="fa-solid fa-bell"></i></div>
+                            <span id="textReady" class="text-xs md:text-sm font-bold text-gray-400 transition-colors duration-500">Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="qrSection" class="bg-white border border-gray-100 rounded-[2rem] shadow-lg p-8 md:p-10 mb-8 text-center hidden transform scale-95 opacity-0 transition-all duration-500 ease-out relative overflow-hidden">
+                    <div class="absolute -right-20 -top-20 w-48 h-48 bg-green-400 rounded-full blur-3xl opacity-10"></div>
+                    
+                    <div class="bg-gray-50 border-2 border-dashed border-gray-200 rounded-3xl p-6 inline-block mb-6 relative z-10">
+                        <div class="bg-white p-2 rounded-xl shadow-sm">
+                            <img id="qrCodeImg" src="" alt="Pickup QR Code" class="w-40 h-40 object-contain mx-auto mix-blend-multiply">
+                        </div>
+                    </div>
+                    <h3 class="font-black text-2xl mb-2 text-binusDark">Scan to Verify</h3>
+                    <p class="text-sm text-gray-500 font-medium px-4 mb-8 max-w-sm mx-auto">Tunjukkan QR code ini ke kasir stall untuk mengambil makananmu.</p>
+                    <button onclick="app.completeOrder()" class="bg-green-500 text-white font-black py-4 px-10 rounded-xl shadow-[0_10px_20px_rgba(34,197,94,0.3)] hover:bg-green-600 hover:-translate-y-1 transition-all active:scale-95 flex items-center justify-center mx-auto">
+                        <i class="fa-solid fa-clipboard-check mr-2"></i> Simulate Pickup
+                    </button>
+                </div>
+
+                <div class="bg-white border border-gray-100 rounded-[2rem] p-6 md:p-8 shadow-sm">
+                    <h3 class="font-black text-lg mb-4 text-binusDark border-b border-gray-100 pb-4">Order Details</h3>
+                    <div id="trackingItemsList" class="space-y-3 mb-4"></div>
+                    
+                    <div id="trackingCostBreakdown" class="space-y-2 mb-4 border-t border-gray-100 pt-4 text-sm text-gray-500 font-medium">
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                        <span class="font-bold text-gray-500">Total Paid</span>
+                        <span id="trackingTotalPaid" class="font-black text-2xl text-binusDark">Rp 0</span>
+                    </div>
+                </div>
+                
+                <div class="h-32 w-full"></div>
+
+            </div> </div> ```
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-profile" class="page max-w-2xl mx-auto pb-24 md:pb-0">
+            <h1 class="text-3xl font-black mb-8 text-center text-binusDark tracking-tight">Profile & Settings</h1>
+            
+            <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-8 text-center mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-r from-binusDark to-gray-800"></div>
+                <div class="w-28 h-28 bg-white rounded-full mx-auto mb-4 border-4 border-white shadow-lg overflow-hidden flex items-center justify-center relative z-10 mt-4">
+                    <img id="profileAvatarImg" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sultan&backgroundColor=FACC15" alt="Avatar" class="w-full h-full object-cover">
+                </div>
+                <h2 class="text-2xl font-black text-binusDark mb-1" id="profileName">Sultan Febrian</h2>
+                <p class="text-gray-500 font-bold mb-4 font-mono text-sm" id="profileNIM">NIM: 2902702593</p>
+                <div class="flex justify-center space-x-2">
+                    <span class="bg-yellow-100 text-yellow-800 text-xs font-black px-4 py-1.5 rounded-full tracking-wide">Software Engineering</span>
+                    <span class="bg-gray-100 text-gray-600 text-xs font-black px-4 py-1.5 rounded-full tracking-wide">BINUS Bekasi</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-2 mb-8">
+                <div class="px-6 pt-6 pb-2">
+                    <h3 class="font-black text-lg text-binusDark">Recent Orders</h3>
+                </div>
+                <div id="orderHistoryList" class="p-2 space-y-2">
+                    <div class="text-center py-6 text-sm text-gray-400 font-medium" id="historyEmptyText">No past orders yet.</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-2 mb-8">
+                <button class="w-full text-left p-4 hover:bg-gray-50 rounded-xl flex items-center group transition-colors">
+                    <div class="w-10 h-10 bg-blue-50 text-blue-500 rounded-lg flex items-center justify-center mr-4 group-hover:bg-blue-100 transition"><i class="fa-solid fa-circle-question text-lg"></i></div>
+                    <span class="font-bold text-gray-700 flex-1">Help Center</span>
+                    <i class="fa-solid fa-chevron-right text-sm text-gray-300 group-hover:text-gray-500 transition"></i>
+                </button>
+                <div class="h-px bg-gray-100 mx-6"></div>
+                <button class="w-full text-left p-4 hover:bg-gray-50 rounded-xl flex items-center group transition-colors">
+                    <div class="w-10 h-10 bg-purple-50 text-purple-500 rounded-lg flex items-center justify-center mr-4 group-hover:bg-purple-100 transition"><i class="fa-solid fa-file-contract text-lg"></i></div>
+                    <span class="font-bold text-gray-700 flex-1">Terms of Service</span>
+                    <i class="fa-solid fa-chevron-right text-sm text-gray-300 group-hover:text-gray-500 transition"></i>
+                </button>
+            </div>
+
+            <button onclick="app.logout()" class="w-full bg-white text-red-500 font-black py-4 rounded-xl hover:bg-red-50 hover:border-red-200 transition-all border border-gray-100 shadow-sm flex justify-center items-center active:scale-95">
+                <i class="fa-solid fa-arrow-right-from-bracket mr-3"></i> Log Out Account
+            </button>
+            
+            <div class="h-32 w-full"></div>
+            
+        </div> ```
+
+    </div>
+
+    <div id="mobileNav" class="md:hidden fixed bottom-0 left-0 right-0 glass-nav border-t border-gray-100 flex justify-around items-end pt-2 pb-6 px-4 z-50 shadow-[0_-10px_20px_rgba(0,0,0,0.03)]">
+        <button onclick="app.navigate('home')" class="nav-mobile-btn flex flex-col items-center p-2 text-gray-400 transition-colors w-16" data-target="home">
+            <i class="fa-solid fa-house text-xl mb-1.5 transition-transform duration-300"></i><span class="text-[10px] font-bold">Home</span>
+        </button>
+        <button onclick="app.navigate('tracking')" class="nav-mobile-btn flex flex-col items-center p-2 text-gray-400 transition-colors w-16" data-target="tracking">
+            <i class="fa-solid fa-receipt text-xl mb-1.5 transition-transform duration-300"></i><span class="text-[10px] font-bold">Orders</span>
+        </button>
+        <button onclick="app.navigate('cart')" class="nav-mobile-btn flex flex-col items-center p-2 text-gray-400 transition-colors w-16 relative" data-target="cart">
+            <div class="relative">
+                <i class="fa-solid fa-cart-shopping text-xl mb-1.5 transition-transform duration-300"></i>
+                <span id="cartBadgeMobile" class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold hidden border border-white">0</span>
+            </div>
+            <span class="text-[10px] font-bold">Cart</span>
+        </button>
+        <button onclick="app.navigate('profile')" class="nav-mobile-btn flex flex-col items-center p-2 text-gray-400 transition-colors w-16" data-target="profile">
+            <i class="fa-solid fa-user text-xl mb-1.5 transition-transform duration-300"></i><span class="text-[10px] font-bold">Profile</span>
+        </button>
+    </div>
+
+    <div id="paymentModal" class="fixed inset-0 bg-binusDark/40 backdrop-blur-sm z-[100] hidden items-end md:items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white w-full max-w-md rounded-t-[2rem] md:rounded-[2rem] p-6 md:p-8 transform translate-y-full md:translate-y-10 transition-transform duration-400 ease-out" id="paymentModalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-black text-2xl text-binusDark">Select Payment</h2>
+                <button onclick="app.closePaymentModal()" class="w-8 h-8 bg-gray-100 rounded-full text-gray-500 hover:bg-gray-200 flex justify-center items-center transition"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 max-h-96 overflow-y-auto pr-1 hide-scrollbar">
+                
+                <button onclick="app.setPayment('QRIS / E-Wallet', 'fa-qrcode text-green-600', 'bg-green-50')" class="w-full border-2 border-gray-100 hover:border-binusYellow rounded-2xl p-4 flex items-center space-x-4 transition group text-left bg-white">
+                    <div class="w-12 h-12 bg-green-50 rounded-xl flex justify-center items-center text-green-600 group-hover:scale-110 transition-transform"><i class="fa-solid fa-qrcode text-2xl"></i></div>
+                    <div class="flex-1"><h3 class="font-bold text-binusDark text-sm">QRIS (All E-Wallet)</h3><p class="text-[11px] text-gray-500 font-medium">Scan instan lewat aplikasi apa saja</p></div>
+                    <span class="bg-yellow-100 text-yellow-700 text-[10px] font-black px-2 py-1 rounded">PROMO</span>
+                </button>
+
+                <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest pt-2 pl-2">Virtual Account (Transfer Bank)</div>
+
+                <button onclick="app.setPayment('BCA Virtual Account', 'fa-building-columns text-blue-600', 'bg-blue-50')" class="w-full border-2 border-gray-100 hover:border-binusYellow rounded-2xl p-4 flex items-center space-x-4 transition group text-left bg-white">
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex justify-center items-center text-blue-600 group-hover:scale-110 transition-transform"><i class="fa-solid fa-building-columns text-xl"></i></div>
+                    <div class="flex-1"><h3 class="font-bold text-binusDark text-sm">BCA Virtual Account</h3><p class="text-[11px] text-gray-500 font-medium">Konfirmasi otomatis lewat m-BCA / KlikBCA</p></div>
+                </button>
+
+                <button onclick="app.setPayment('Mandiri Virtual Account', 'fa-building-columns text-yellow-600', 'bg-yellow-50')" class="w-full border-2 border-gray-100 hover:border-binusYellow rounded-2xl p-4 flex items-center space-x-4 transition group text-left bg-white">
+                    <div class="w-12 h-12 bg-yellow-50 rounded-xl flex justify-center items-center text-yellow-600 group-hover:scale-110 transition-transform"><i class="fa-solid fa-building-columns text-xl"></i></div>
+                    <div class="flex-1"><h3 class="font-bold text-binusDark text-sm">Mandiri Virtual Account</h3><p class="text-[11px] text-gray-500 font-medium">Konfirmasi otomatis lewat Livin' by Mandiri</p></div>
+                </button>
+
+                <button onclick="app.setPayment('BNI Virtual Account', 'fa-building-columns text-orange-600', 'bg-orange-50')" class="w-full border-2 border-gray-100 hover:border-binusYellow rounded-2xl p-4 flex items-center space-x-4 transition group text-left bg-white">
+                    <div class="w-12 h-12 bg-orange-50 rounded-xl flex justify-center items-center text-orange-600 group-hover:scale-110 transition-transform"><i class="fa-solid fa-building-columns text-xl"></i></div>
+                    <div class="flex-1"><h3 class="font-bold text-binusDark text-sm">BNI Virtual Account</h3><p class="text-[11px] text-gray-500 font-medium">Konfirmasi otomatis lewat BNI Mobile Banking</p></div>
+                </button>
+
+                <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest pt-2 pl-2">E-Wallet (Konfirmasi Langsung)</div>
+
+                <button onclick="app.setPayment('GoPay / Gojek', 'fa-wallet text-teal-600', 'bg-teal-50')" class="w-full border-2 border-gray-100 hover:border-binusYellow rounded-2xl p-4 flex items-center space-x-4 transition group text-left bg-white">
+                    <div class="w-12 h-12 bg-teal-50 rounded-xl flex justify-center items-center text-teal-600 group-hover:scale-110 transition-transform"><i class="fa-solid fa-wallet text-xl"></i></div>
+                    <div class="flex-1"><h3 class="font-bold text-binusDark text-sm">GoPay (Gojek)</h3><p class="text-[11px] text-gray-500 font-medium">Bayar instan langsung terhubung aplikasi Gojek</p></div>
+                </button>
+
+                <button onclick="app.setPayment('OVO', 'fa-wallet text-purple-600', 'bg-purple-50')" class="w-full border-2 border-gray-100 hover:border-binusYellow rounded-2xl p-4 flex items-center space-x-4 transition group text-left bg-white">
+                    <div class="w-12 h-12 bg-purple-50 rounded-xl flex justify-center items-center text-purple-600 group-hover:scale-110 transition-transform"><i class="fa-solid fa-wallet text-xl"></i></div>
+                    <div class="flex-1"><h3 class="font-bold text-binusDark text-sm">OVO</h3><p class="text-[11px] text-gray-500 font-medium">Gunakan konfirmasi notifikasi nomor HP OVO</p></div>
+                </button>
+
+                <button onclick="app.setPayment('DANA', 'fa-wallet text-blue-500', 'bg-blue-50')" class="w-full border-2 border-gray-100 hover:border-binusYellow rounded-2xl p-4 flex items-center space-x-4 transition group text-left bg-white">
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex justify-center items-center text-blue-500 group-hover:scale-110 transition-transform"><i class="fa-solid fa-wallet text-xl"></i></div>
+                    <div class="flex-1"><h3 class="font-bold text-binusDark text-sm">DANA</h3><p class="text-[11px] text-gray-500 font-medium">Bayar cepat lewat dompet digital DANA</p></div>
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="qrisModal" class="fixed inset-0 bg-binusDark/60 backdrop-blur-sm z-[100] hidden items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white w-[90%] max-w-sm rounded-[2rem] p-8 text-center transform scale-95 transition-transform duration-300 ease-out shadow-2xl" id="qrisModalContent">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="font-black text-xl text-binusDark">Scan QRIS</h2>
+                <button onclick="app.closeQrisModal()" class="w-8 h-8 bg-gray-100 rounded-full text-gray-500 hover:bg-gray-200 flex justify-center items-center transition"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-gray-500 font-medium mb-6">Buka aplikasi m-Banking atau e-Wallet kamu dan scan QR ini.</p>
+            
+            <div class="bg-gray-50 p-4 rounded-3xl mb-6 inline-block border-2 border-dashed border-gray-200 relative">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BINUSFOOD_PAYMENT&color=111827" alt="QRIS" class="w-48 h-48 mx-auto mix-blend-multiply">
+                <div class="absolute -top-3 -right-3 bg-binusYellow text-binusDark text-[10px] font-black px-2 py-1 rounded shadow-sm">GOPAY/OVO</div>
+            </div>
+            
+            <p class="text-sm text-gray-500 font-bold mb-1">Total Pembayaran</p>
+            <h3 class="text-3xl font-black text-binusDark mb-8" id="qrisTotalAmount">Rp 0</h3>
+            
+            <button onclick="app.confirmQrisPayment()" class="w-full bg-green-500 text-white font-black py-4 rounded-xl shadow-lg hover:bg-green-600 transition-all text-lg active:scale-95 flex items-center justify-center">
+                <i class="fa-solid fa-check-circle mr-2"></i> Saya Sudah Bayar
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Cart Bar (Hanya muncul jika ada pesanan) -->
+    <<div id="floatingCartBar" style="display: none;" class="fixed bottom-28 md:bottom-8 left-4 right-4 md:left-auto md:right-10 md:w-80 bg-binusDark text-white rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.2)] p-4 flex justify-between items-center z-[100] transform translate-y-48 transition-transform duration-300 ease-in-out border border-gray-700">
+        <div class="flex items-center space-x-3">
+            <div class="bg-binusYellow text-binusDark font-black w-10 h-10 rounded-xl flex items-center justify-center text-base shadow-inner" id="floatingCartCount">0</div>
+            <div>
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-0.5">Total Pesanan</p>
+                <p class="font-black text-white text-sm md:text-base" id="floatingCartTotal">Rp 0</p>
+            </div>
+        </div>
+        <button onclick="app.navigate('cart')" class="bg-binusYellow text-binusDark font-black px-5 py-2.5 rounded-xl text-sm hover:bg-yellow-400 hover:shadow-lg transition-all active:scale-95 flex items-center">
+            Checkout <i class="fa-solid fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <script>
+        const app = {
+            state: {
+                user: { name: 'Sultan Febrian', nim: '2902702593' }, 
+                cart: [],
+                activeOrder: null,
+                orderHistory: [],
+                platformFee: 2000,
+                discount: 0,
+                isPromoApplied: false,
+                currentFilter: 'All',
+                searchQuery: '',
+                payment: { method: 'QRIS / E-Wallet', icon: 'fa-qrcode text-green-600', bg: 'bg-green-50' }
+            },
+            
+            data: {
+                stalls: [
+                    { id: 1, name: "Ayam Geprek Mas Jo", rating: 4.8, time: "12 mins", category: "Halal,Top Rated", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&q=80", desc: "Ayam geprek crispy dengan sambal bawang otentik pedas nendang." },
+                    { id: 2, name: "Bakso Solo Kumis", rating: 4.6, time: "10 mins", category: "Halal,Fast", img: "https://images.unsplash.com/photo-1556656736-cf412bf22bc2?w=600&q=80", desc: "Bakso daging sapi asli dengan kuah kaldu gurih khas Solo." },
+                    { id: 3, name: "Nasi Goreng Gila", rating: 4.5, time: "15 mins", category: "Promo,Halal", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80", desc: "Nasi goreng porsi kuli dengan topping sosis, baso, dan ayam suwir gila." },
+                    { id: 4, name: "Ramen Ya!", rating: 4.9, time: "20 mins", category: "Top Rated", img: "https://images.unsplash.com/photo-1552611052-33e04de081de?w=600&q=80", desc: "Authentic chicken ramen with rich toripaitan broth." },
+                    { id: 5, name: "Brew & BINUS", rating: 4.7, time: "5 mins", category: "Fast,Promo", img: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=600&q=80", desc: "Kopi susu gula aren andalan mahasiswa untuk begadang coding." },
+                    { id: 6, name: "The Salad Lab", rating: 4.8, time: "8 mins", category: "Fast,Top Rated,Halal", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80", desc: "Healthy bowl salad with premium roasted sesame dressing." },
+                    { id: 7, name: "Burger Campus", rating: 4.4, time: "18 mins", category: "Halal", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80", desc: "Juicy beef patty smashed burger with melted cheddar." },
+                    { id: 8, name: "Soto Ibu Negara", rating: 4.6, time: "10 mins", category: "Halal,Fast", img: "https://images.unsplash.com/photo-1603083380063-8d697841103c?w=600&q=80", desc: "Soto ayam kuah kuning segar dengan koya melimpah." }
+                ],
+                menuItems: [
+                    { id: 101, name: "Ayam Geprek Original", desc: "Crispy chicken with signature sambal, steamed rice.", price: 22000, img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=200&q=80", review: { rating: 5, user: "Budi - IT", text: "Gila sambelnya nendang parah, cocok buat abis ngoding!" } },
+                    { id: 102, name: "Ayam Geprek Sambal Matah", desc: "Balinese style raw shallot and lemongrass sambal.", price: 25000, img: "https://images.unsplash.com/photo-1562967914-608f82629710?w=200&q=80", review: { rating: 4.8, user: "Sinta - SI", text: "Seger banget sambal matahnya, porsinya juga pas." } },
+                    { id: 103, name: "Ayam Geprek Mozzarella", desc: "Crispy chicken with melted mozzarella cheese.", price: 28000, img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=200&q=80", review: { rating: 4.5, user: "Rizky - DKV", text: "Kejunya lumer dan royal banget." } },
+                    { id: 104, name: "Iced Lemon Tea", desc: "Freshly brewed iced tea.", price: 10000, img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200&q=80", review: { rating: 4.9, user: "Nisa - Akuntansi", text: "Asem manis seger, penyelamat abis makan pedes." } },
+                    { id: 105, name: "Extra Tempe & Tahu", desc: "Side dish portions.", price: 5000, img: "https://images.unsplash.com/photo-1625938146369-b8fb86824987?w=200&q=80", review: { rating: 4.7, user: "Kevin - Hukum", text: "Gorengannya selalu hangat pas disajikan." } }
+                ]
+            },
+            
+            init() {
+                this.renderHome();
+                document.getElementById('loginNim').value = this.state.user.nim;
+                this.navigate('login');
+            },
+
+            login() {
+                const nimInput = document.getElementById('loginNim').value;
+                if(nimInput.length > 5) {
+                    if(nimInput === '2902643905') {
+                        this.state.user = { name: 'Owens Wilson M', nim: nimInput };
+                    } else {
+                        this.state.user = { name: 'Sultan Febrian', nim: nimInput };
+                    }
+                    
+                    const firstName = this.state.user.name.split(' ')[0];
+                    document.getElementById('homeUserName').innerText = firstName;
+                    document.getElementById('profileName').innerText = this.state.user.name;
+                    document.getElementById('profileNIM').innerText = `NIM: ${this.state.user.nim}`;
+                    
+                    const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${firstName}`;
+                    document.getElementById('homeAvatarImg').src = avatarUrl;
+                    document.getElementById('profileAvatarImg').src = avatarUrl + '&backgroundColor=FACC15';
+
+                    this.navigate('home');
+                }
+            },
+
+            logout() {
+                this.state.cart = [];
+                this.state.activeOrder = null;
+                this.state.orderHistory = [];
+                this.state.isPromoApplied = false;
+                this.updateCart();
+                this.navigate('login');
+            },
+
+            // ROUTER FIX
+            navigate(pageId) {
+                document.querySelectorAll('.page').forEach(el => {
+                    // Logic fix: hanya hide halaman yang BUKAN target
+                    if (el.id !== `page-${pageId}`) {
+                        el.classList.remove('active');
+                        // Fade out grace period
+                        setTimeout(() => {
+                            if (!el.classList.contains('active')) {
+                                el.style.display = 'none';
+                            }
+                        }, 300);
+                    }
+                });
+                
+                const targetPage = document.getElementById(`page-${pageId}`);
+                if(targetPage) {
+                    targetPage.style.display = 'block';
+                    // Trigger reflow immediately to ensure transition applies
+                    void targetPage.offsetWidth; 
+                    targetPage.classList.add('active');
+                }
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                const mobileNav = document.getElementById('mobileNav');
+                const desktopNav = document.getElementById('desktopNav');
+                const floatingBar = document.getElementById('floatingCartBar');
+                
+                if (pageId === 'login') {
+                    mobileNav.style.display = 'none';
+                    desktopNav.classList.add('hidden');
+                    // Paksa Floating Cart hilang tak tersisa di halaman login
+                    if (floatingBar) floatingBar.style.display = 'none';
+                } else {
+                    mobileNav.style.display = 'flex';
+                    desktopNav.classList.remove('hidden');
+                    // Izinkan kembali muncul di halaman lain (jika ada pesanan)
+                    if (floatingBar) floatingBar.style.display = 'flex';
+                }
+
+                const updateNavBtns = (selector, activeClass, inactiveClass) => {
+                    document.querySelectorAll(selector).forEach(btn => {
+                        if(btn.dataset.target === pageId) {
+                            btn.classList.add(...activeClass);
+                            btn.classList.remove(...inactiveClass);
+                            if(selector === '.nav-mobile-btn') btn.querySelector('i').classList.add('-translate-y-1', 'text-binusDark');
+                        } else {
+                            btn.classList.remove(...activeClass);
+                            btn.classList.add(...inactiveClass);
+                            if(selector === '.nav-mobile-btn') btn.querySelector('i').classList.remove('-translate-y-1', 'text-binusDark');
+                        }
+                    });
+                };
+                
+                updateNavBtns('.nav-mobile-btn', ['text-binusDark'], ['text-gray-400']);
+                updateNavBtns('.nav-desktop-btn', ['text-binusDark'], ['text-gray-500']);
+
+                // Tambahkan baris ini untuk mengecek visibilitas floating bar setiap kali pindah halaman
+                this.updateCart(); 
+
+                if(pageId === 'cart') this.renderCartPage();
+                if(pageId === 'tracking') this.renderTrackingPage();
+                if(pageId === 'profile') this.renderProfileHistory();
+            },
+
+            handleSearch() {
+                this.state.searchQuery = document.getElementById('searchInput').value.toLowerCase();
+                this.renderHome();
+            },
+
+            setFilter(filterName) {
+                this.state.currentFilter = filterName;
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    if(btn.id === `filter-${filterName}`) {
+                        btn.className = `filter-btn bg-binusDark text-white px-6 py-3 rounded-xl text-sm font-bold shadow-md whitespace-nowrap transition-all`;
+                    } else {
+                        btn.className = `filter-btn bg-white border border-gray-200 px-6 py-3 rounded-xl text-sm font-bold text-gray-600 shadow-sm hover:bg-gray-50 whitespace-nowrap transition-all`;
+                    }
+                });
+                this.renderHome();
+            },
+
+            renderHome() {
+                const grid = document.getElementById('stallGrid');
+                const emptyState = document.getElementById('emptyStallState');
+                
+                let filteredStalls = this.data.stalls.filter(s => {
+                    const matchSearch = s.name.toLowerCase().includes(this.state.searchQuery) || s.desc.toLowerCase().includes(this.state.searchQuery);
+                    const matchFilter = this.state.currentFilter === 'All' || s.category.includes(this.state.currentFilter);
+                    return matchSearch && matchFilter;
+                });
+
+                document.getElementById('stallCount').innerText = `(${filteredStalls.length})`;
+
+                if(filteredStalls.length === 0) {
+                    grid.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    grid.innerHTML = filteredStalls.map((s, index) => `
+                        <div onclick="app.openStall(${s.id})" class="bg-white rounded-[1.5rem] shadow-sm border border-gray-100 overflow-hidden cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group" style="animation: slideUp 0.4s ease-out ${index * 0.05}s both;">
+                            <div class="relative h-36 md:h-40 overflow-hidden">
+                                <img src="${s.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="${s.name}">
+                                <div class="absolute top-3 left-3 flex gap-1">
+                                    ${s.category.includes('Promo') ? '<span class="bg-red-500 text-white text-[9px] font-black px-2 py-1 rounded shadow-sm tracking-wider">PROMO</span>' : ''}
+                                    ${s.category.includes('Halal') ? '<span class="bg-green-500 text-white text-[9px] font-black px-2 py-1 rounded shadow-sm tracking-wider">HALAL</span>' : ''}
+                                </div>
+                            </div>
+                            <div class="p-4 md:p-5">
+                                <h3 class="font-black text-sm md:text-base mb-1 truncate text-binusDark">${s.name}</h3>
+                                <div class="flex items-center text-xs font-bold text-gray-500 mt-2 space-x-2">
+                                    <span class="flex items-center text-yellow-500 bg-yellow-50 px-2 py-1 rounded-md"><i class="fa-solid fa-star mr-1 text-[10px]"></i>${s.rating}</span>
+                                    <span class="flex items-center bg-gray-50 px-2 py-1 rounded-md"><i class="fa-regular fa-clock mr-1 text-[10px]"></i>${s.time}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            },
+
+            openStall(stallId) {
+                const stall = this.data.stalls.find(s => s.id === stallId);
+                if(!stall) return;
+
+                document.getElementById('stallDetailImg').src = stall.img;
+                document.getElementById('stallDetailName').innerText = stall.name;
+                document.getElementById('stallDetailDesc').innerText = stall.desc;
+                document.getElementById('stallDetailRating').innerHTML = `⭐ ${stall.rating}`;
+                document.getElementById('stallDetailTime').innerText = stall.time;
+                
+                const tagsArr = stall.category.split(',');
+                document.getElementById('stallDetailTags').innerHTML = tagsArr.map(t => `<i class="fa-solid fa-check mr-1"></i>${t}`).join(' &nbsp; ');
+
+                this.renderStallMenu(stallId);
+                this.navigate('stall');
+            },
+
+            renderStallMenu(stallId) {
+                const list = document.getElementById('menuList');
+                list.innerHTML = this.data.menuItems.map(m => {
+                    
+                    // Template untuk kotak review
+                    const reviewBlock = m.review ? `
+                        <div class="mt-2.5 bg-yellow-50/60 p-2.5 rounded-xl border border-yellow-100/50">
+                            <div class="flex items-center mb-1">
+                                <i class="fa-solid fa-star text-yellow-400 text-[10px] mr-1"></i>
+                                <span class="text-[10px] font-black text-binusDark">${m.review.rating}</span>
+                                <span class="text-[9px] text-gray-400 font-bold ml-1.5 uppercase tracking-wider border-l border-gray-300 pl-1.5">${m.review.user}</span>
+                            </div>
+                            <p class="text-[10px] text-gray-600 italic line-clamp-2 leading-relaxed">"${m.review.text}"</p>
+                        </div>
+                    ` : '';
+
+                    return `
+                    <div class="flex flex-col sm:flex-row p-4 border border-gray-100 rounded-[1.5rem] shadow-sm hover:border-binusYellow hover:shadow-md transition-all group bg-white h-full justify-between">
+                        <div class="flex mb-3 sm:mb-0">
+                            <img src="${m.img}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-gray-100 shadow-sm mr-4 group-hover:scale-105 transition-transform flex-shrink-0">
+                            <div class="flex-1 py-0.5">
+                                <h3 class="font-black text-sm md:text-base text-binusDark mb-1 leading-tight">${m.name}</h3>
+                                <p class="text-[11px] md:text-xs text-gray-500 line-clamp-2">${m.desc}</p>
+                                ${reviewBlock}
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col justify-between items-center sm:items-end sm:justify-end mt-auto pt-3 sm:pt-0 sm:pl-3 border-t sm:border-t-0 sm:border-l border-gray-50">
+                            <p class="font-black text-binusDark text-sm sm:mb-3">Rp ${m.price.toLocaleString('id-ID')}</p>
+                            <button onclick="app.addToCart(${m.id}, event)" class="bg-gray-50 text-binusDark px-4 py-2 sm:w-10 sm:h-10 sm:px-0 sm:py-0 rounded-xl font-black text-sm hover:bg-binusYellow hover:shadow-sm transition active:scale-90 flex items-center justify-center border border-gray-200 hover:border-transparent">
+                                <i class="fa-solid fa-plus pointer-events-none mr-2 sm:mr-0"></i><span class="sm:hidden">Tambah</span>
+                            </button>
+                        </div>
+                    </div>
+                `}).join('');
+            },
+
+            addToCart(id, event) {
+                const item = this.data.menuItems.find(m => m.id === id);
+                const existing = this.state.cart.find(c => c.id === id);
+                
+                if(existing) {
+                    existing.qty++;
+                } else {
+                    this.state.cart.push({ ...item, qty: 1 });
+                }
+                
+                this.updateCart();
+                
+                const btn = event.target;
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check text-sm"></i>';
+                btn.classList.replace('bg-gray-50', 'bg-green-500');
+                btn.classList.replace('text-binusDark', 'text-white');
+                btn.classList.add('border-transparent');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.classList.replace('bg-green-500', 'bg-gray-50');
+                    btn.classList.replace('text-white', 'text-binusDark');
+                    btn.classList.remove('border-transparent');
+                }, 800);
+            },
+
+            changeQty(id, delta) {
+                const item = this.state.cart.find(c => c.id === id);
+                if(item) {
+                    item.qty += delta;
+                    if(item.qty <= 0) {
+                        this.state.cart = this.state.cart.filter(c => c.id !== id);
+                    }
+                    this.updateCart();
+                    this.renderCartPage();
+                }
+            },
+
+            clearCart() {
+                if(confirm("Yakin ingin mengosongkan keranjang?")) {
+                    this.state.cart = [];
+                    this.state.isPromoApplied = false;
+                    document.getElementById('promoInput').value = '';
+                    this.updateCart();
+                    this.renderCartPage();
+                }
+            },
+
+            updateCart() {
+                const count = this.state.cart.reduce((sum, item) => sum + item.qty, 0);
+                const total = this.state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                
+                const badges = [document.getElementById('cartBadgeMobile'), document.getElementById('cartBadgeDesktop')];
+                
+                badges.forEach(badge => {
+                    if(count > 0) {
+                        badge.innerText = count;
+                        badge.classList.remove('hidden', 'animate-bounce');
+                        void badge.offsetWidth; 
+                        badge.classList.add('animate-bounce');
+                        setTimeout(() => badge.classList.remove('animate-bounce'), 1000);
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                });
+
+                // --- LOGIKA FLOATING BAR ANTI BOCOR ---
+                const floatingBar = document.getElementById('floatingCartBar');
+                
+                if (floatingBar) {
+                    const isLoginPage = document.getElementById('page-login').classList.contains('active');
+                    const isCartPage = document.getElementById('page-cart').classList.contains('active');
+
+                    if (count > 0 && !isCartPage && !isLoginPage) {
+                        // 1. Munculkan elemennya ke dalam layar (tapi masih di bawah)
+                        floatingBar.style.display = 'flex';
+                        // 2. Mainkan animasi naik ke atas
+                        setTimeout(() => floatingBar.classList.remove('translate-y-48'), 10);
+                        
+                        document.getElementById('floatingCartCount').innerText = count;
+                        document.getElementById('floatingCartTotal').innerText = `Rp ${total.toLocaleString('id-ID')}`;
+                    } else {
+                        // 1. Mainkan animasi turun ke bawah
+                        floatingBar.classList.add('translate-y-48');
+                        // 2. Setelah animasi selesai (300ms), hapus elemen dari layar sepenuhnya
+                        setTimeout(() => {
+                            floatingBar.style.display = 'none';
+                        }, 300); 
+                    }
+                }
+            },
+
+            applyPromo() {
+                const code = document.getElementById('promoInput').value.trim().toUpperCase();
+                if(code === 'HIMTI2026') {
+                    this.state.isPromoApplied = true;
+                    this.state.discount = 0.2; 
+                    document.getElementById('promoMessage').classList.remove('hidden');
+                    this.renderCartPage();
+                } else if(code !== '') {
+                    alert("Kode promo tidak valid atau sudah kadaluarsa.");
+                    this.state.isPromoApplied = false;
+                    this.state.discount = 0;
+                    document.getElementById('promoMessage').classList.add('hidden');
+                    this.renderCartPage();
+                }
+            },
+
+            renderCartPage() {
+                const list = document.getElementById('cartItemsList');
+                const btn = document.getElementById('checkoutBtn');
+                
+                if(this.state.cart.length === 0) {
+                    list.innerHTML = `
+                        <div class="text-center py-10">
+                            <i class="fa-solid fa-basket-shopping text-6xl text-gray-200 mb-4"></i>
+                            <p class="text-gray-500 font-bold">Keranjangmu masih kosong</p>
+                            <button onclick="app.navigate('home')" class="mt-4 text-binusYellow font-bold hover:underline">Cari Makanan</button>
+                        </div>`;
+                    document.getElementById('summarySubtotal').innerText = 'Rp 0';
+                    document.getElementById('summaryTotal').innerText = 'Rp 0';
+                    document.getElementById('cartItemCount').innerText = '0 Items';
+                    document.getElementById('discountRow').classList.add('hidden');
+                    btn.disabled = true;
+                    return;
+                }
+
+                btn.disabled = false;
+                let subtotal = 0;
+                
+                list.innerHTML = this.state.cart.map((item, index) => {
+                    subtotal += (item.price * item.qty);
+                    return `
+                    <div class="flex items-center justify-between py-4 border-b border-gray-50 last:border-0" style="animation: fadeIn 0.3s ease-out ${index * 0.1}s both;">
+                        <img src="${item.img}" class="w-16 h-16 rounded-xl object-cover mr-4 border border-gray-100 shadow-sm">
+                        <div class="flex-1 pr-4">
+                            <h3 class="font-bold text-sm text-binusDark leading-tight mb-1">${item.name}</h3>
+                            <p class="font-black text-binusDark text-sm">Rp ${(item.price * item.qty).toLocaleString('id-ID')}</p>
+                        </div>
+                        <div class="flex items-center space-x-2 bg-gray-50 rounded-xl p-1 border border-gray-200">
+                            <button onclick="app.changeQty(${item.id}, -1)" class="w-8 h-8 flex justify-center items-center font-black text-gray-500 hover:bg-white hover:shadow-sm rounded-lg transition"><i class="fa-solid fa-minus text-xs"></i></button>
+                            <span class="text-sm font-black w-4 text-center text-binusDark">${item.qty}</span>
+                            <button onclick="app.changeQty(${item.id}, 1)" class="w-8 h-8 flex justify-center items-center font-black text-gray-500 hover:bg-white hover:shadow-sm rounded-lg transition"><i class="fa-solid fa-plus text-xs"></i></button>
+                        </div>
+                    </div>
+                `}).join('');
+
+                let discountAmount = 0;
+                if(this.state.isPromoApplied) {
+                    discountAmount = subtotal * this.state.discount;
+                    document.getElementById('discountRow').classList.remove('hidden');
+                    document.getElementById('summaryDiscount').innerText = `- Rp ${discountAmount.toLocaleString('id-ID')}`;
+                } else {
+                    document.getElementById('discountRow').classList.add('hidden');
+                }
+
+                const total = subtotal + this.state.platformFee - discountAmount;
+                
+                document.getElementById('cartItemCount').innerText = `${this.state.cart.reduce((a,b)=>a+b.qty,0)} Items`;
+                document.getElementById('summarySubtotal').innerText = `Rp ${subtotal.toLocaleString('id-ID')}`;
+                document.getElementById('summaryTotal').innerText = `Rp ${Math.max(total, 0).toLocaleString('id-ID')}`;
+            },
+
+            showPaymentModal() {
+                const modal = document.getElementById('paymentModal');
+                const content = document.getElementById('paymentModalContent');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                
+                requestAnimationFrame(() => {
+                    modal.classList.remove('opacity-0');
+                    content.classList.remove('translate-y-full', 'md:translate-y-10');
+                });
+            },
+
+            closePaymentModal() {
+                const modal = document.getElementById('paymentModal');
+                const content = document.getElementById('paymentModalContent');
+                modal.classList.add('opacity-0');
+                content.classList.add('translate-y-full', 'md:translate-y-10');
+                
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            },
+
+            setPayment(method, iconClasses, bgClass) {
+                this.state.payment = { method, icon: iconClasses, bg: bgClass };
+                
+                document.getElementById('selectedPaymentDisplay').innerHTML = `
+                    <div class="w-10 h-10 ${bgClass} rounded-lg flex items-center justify-center text-xl"><i class="fa-solid ${iconClasses}"></i></div>
+                    <div class="text-left">
+                        <h3 class="font-bold text-sm text-binusDark">${method}</h3>
+                        <p class="text-[10px] text-gray-500 font-medium">Selected</p>
+                    </div>
+                `;
+                this.closePaymentModal();
+            },
+
+            processCheckout() {
+                if(this.state.cart.length === 0) return;
+
+                let subtotal = this.state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                let discountAmt = this.state.isPromoApplied ? subtotal * this.state.discount : 0;
+                let finalTotal = subtotal + this.state.platformFee - discountAmt;
+                
+                this.state.pendingTotal = finalTotal;
+
+                const selectedMethod = this.state.payment.method;
+
+                // JIKA pengguna memilih QRIS ATAU salah satu E-wallet mandiri, munculkan Pop-Up QR Pembayaran
+                if (selectedMethod === 'QRIS / E-Wallet' || selectedMethod.includes('GoPay') || selectedMethod === 'OVO' || selectedMethod === 'DANA') {
+                    document.getElementById('qrisTotalAmount').innerText = `Rp ${finalTotal.toLocaleString('id-ID')}`;
+                    this.showQrisModal();
+                } else {
+                    // Jika memilih Virtual Account Bank, langsung proses simulasi order biasa
+                    this.executeOrder();
+                }
+            },
+
+            showQrisModal() {
+                const modal = document.getElementById('qrisModal');
+                const content = document.getElementById('qrisModalContent');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                
+                requestAnimationFrame(() => {
+                    modal.classList.remove('opacity-0');
+                    content.classList.remove('scale-95');
+                    content.classList.add('scale-100');
+                });
+            },
+
+            closeQrisModal() {
+                const modal = document.getElementById('qrisModal');
+                const content = document.getElementById('qrisModalContent');
+                modal.classList.add('opacity-0');
+                content.classList.remove('scale-100');
+                content.classList.add('scale-95');
+                
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            },
+
+            confirmQrisPayment() {
+                this.closeQrisModal();
+                this.executeOrder();
+            },
+
+            executeOrder() {
+                const btn = document.getElementById('checkoutBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
+                btn.disabled = true;
+
+                // Hitung kembali rincian untuk disimpan secara permanen ke data pesanan
+                let subtotal = this.state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                let discountAmt = this.state.isPromoApplied ? subtotal * this.state.discount : 0;
+
+                setTimeout(() => {
+                    const randomId = Math.floor(1000 + Math.random() * 9000);
+                    
+                    this.state.activeOrder = {
+                        id: `#BKZ-${randomId}`,
+                        status: 'preparing', 
+                        items: [...this.state.cart], 
+                        subtotal: subtotal, // Menyimpan subtotal
+                        fee: this.state.platformFee, // Menyimpan fee
+                        discountAmt: discountAmt, // Menyimpan nominal diskon
+                        total: this.state.pendingTotal,
+                        date: new Date().toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                    };
+
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+
+                    this.state.cart = [];
+                    this.state.isPromoApplied = false;
+                    document.getElementById('promoInput').value = '';
+                    this.updateCart();
+                    
+                    this.navigate('tracking');
+                    this.runOrderSimulation();
+                }, 1000);
+            },
+
+            runOrderSimulation() {
+                setTimeout(() => {
+                    if(this.state.activeOrder && this.state.activeOrder.status === 'preparing') {
+                        this.state.activeOrder.status = 'ready';
+                        if(document.getElementById('page-tracking').classList.contains('active')) {
+                            this.renderTrackingPage(); 
+                        }
+                    }
+                }, 8000); // Wait 8 seconds to transition to Ready
+            },
+
+            renderTrackingPage() {
+                const emptyState = document.getElementById('trackingEmptyState');
+                const activeState = document.getElementById('trackingActiveState');
+
+                if (!this.state.activeOrder) {
+                    emptyState.classList.remove('hidden');
+                    activeState.classList.add('hidden');
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                activeState.classList.remove('hidden');
+                
+                document.getElementById('displayOrderId').innerText = this.state.activeOrder.id;
+
+                document.getElementById('trackingItemsList').innerHTML = this.state.activeOrder.items.map(item => `
+                    <div class="flex justify-between text-sm font-medium text-gray-600 border-b border-gray-50 pb-2 last:border-0">
+                        <span><span class="font-black text-binusDark">${item.qty}x</span> ${item.name}</span>
+                        <span class="text-binusDark font-bold">Rp ${(item.price * item.qty).toLocaleString('id-ID')}</span>
+                    </div>
+                `).join('');
+                
+                // ---- TAMBAHKAN LOGIKA INI UNTUK MENCETAK BREAKDOWN BIAYA ----
+                let breakdownHTML = `
+                    <div class="flex justify-between"><span>Subtotal</span><span class="text-binusDark font-bold">Rp ${this.state.activeOrder.subtotal.toLocaleString('id-ID')}</span></div>
+                    <div class="flex justify-between"><span>Platform Fee</span><span class="text-binusDark font-bold">Rp ${this.state.activeOrder.fee.toLocaleString('id-ID')}</span></div>
+                `;
+                
+                // Hanya munculkan baris diskon jika ada promo yang dipakai
+                if (this.state.activeOrder.discountAmt > 0) {
+                    breakdownHTML += `<div class="flex justify-between text-green-500"><span>Discount</span><span class="font-bold">- Rp ${this.state.activeOrder.discountAmt.toLocaleString('id-ID')}</span></div>`;
+                }
+                document.getElementById('trackingCostBreakdown').innerHTML = breakdownHTML;
+                // -------------------------------------------------------------
+
+                document.getElementById('trackingTotalPaid').innerText = `Rp ${this.state.activeOrder.total.toLocaleString('id-ID')}`;
+
+                const timer = document.getElementById('trackingTimer');
+                const line = document.getElementById('progressLine');
+                
+                const stepPrep = document.getElementById('stepPreparing');
+                const textPrep = document.getElementById('textPreparing');
+                
+                const stepReady = document.getElementById('stepReady');
+                const textReady = document.getElementById('textReady');
+                
+                const qrSection = document.getElementById('qrSection');
+
+                if(this.state.activeOrder.status === 'preparing') {
+                    timer.innerHTML = '<i class="fa-solid fa-fire-burner fa-bounce mr-2"></i> Chef is preparing your food... (Est. 12 mins)';
+                    timer.className = 'inline-flex items-center bg-yellow-50 border border-yellow-200 text-yellow-700 font-black px-6 py-3 rounded-full text-sm md:text-base shadow-sm';
+                    line.style.width = '40%';
+                    
+                    stepPrep.className = 'w-12 h-12 rounded-full bg-binusYellow text-binusDark flex items-center justify-center shadow-[0_0_15px_rgba(250,204,21,0.6)] mb-3 ring-4 ring-yellow-50 transition-all scale-110';
+                    textPrep.className = 'text-xs md:text-sm font-black text-binusYellow transition-colors';
+                    
+                    stepReady.className = 'w-10 h-10 rounded-full bg-gray-100 text-gray-300 flex items-center justify-center mb-3 ring-4 ring-white transition-all';
+                    textReady.className = 'text-xs md:text-sm font-bold text-gray-300 transition-colors';
+                    
+                    qrSection.classList.add('hidden');
+                    qrSection.classList.replace('scale-100', 'scale-95');
+                    qrSection.classList.replace('opacity-100', 'opacity-0');
+                } 
+                else if (this.state.activeOrder.status === 'ready') {
+                    timer.innerHTML = '<i class="fa-solid fa-bell fa-shake mr-2 text-xl"></i> Ready for Pick-up!';
+                    timer.className = 'inline-flex items-center bg-green-50 border border-green-200 text-green-700 font-black px-8 py-3 rounded-full text-sm md:text-base shadow-sm animate-pulse';
+                    line.style.width = '85%';
+                    
+                    stepPrep.className = 'w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center mb-3 ring-4 ring-white transition-all';
+                    textPrep.className = 'text-xs md:text-sm font-bold text-gray-800 transition-colors';
+
+                    stepReady.className = 'w-12 h-12 rounded-full bg-green-500 text-white flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.6)] mb-3 ring-4 ring-green-50 transition-all scale-110';
+                    textReady.className = 'text-xs md:text-sm font-black text-green-500 transition-colors';
+                    
+                    document.getElementById('qrCodeImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${this.state.activeOrder.id}&color=111827`;
+                    
+                    qrSection.classList.remove('hidden');
+                    setTimeout(() => {
+                        qrSection.classList.replace('scale-95', 'scale-100');
+                        qrSection.classList.replace('opacity-0', 'opacity-100');
+                    }, 50);
+                }
+            },
+
+            completeOrder() {
+                if(this.state.activeOrder) {
+                    this.state.activeOrder.status = 'completed';
+                    this.state.orderHistory.unshift(this.state.activeOrder); 
+                }
+                
+                this.state.activeOrder = null;
+                
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check-double text-xl"></i>';
+                btn.classList.add('bg-green-600');
+                
+                setTimeout(() => {
+                    alert("Yeay! Makanan berhasil diambil. Selamat menikmati!");
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-green-600');
+                    
+                    document.getElementById('progressLine').style.width = '0%';
+                    this.navigate('home');
+                }, 800);
+            },
+
+            renderProfileHistory() {
+                const list = document.getElementById('orderHistoryList');
+                const emptyText = document.getElementById('historyEmptyText');
+
+                if(this.state.orderHistory.length === 0) {
+                    emptyText.style.display = 'block';
+                    list.innerHTML = '';
+                    list.appendChild(emptyText);
+                } else {
+                    emptyText.style.display = 'none';
+                    list.innerHTML = this.state.orderHistory.map(order => `
+                        <div class="p-4 border border-gray-100 rounded-2xl mb-3 bg-gray-50 hover:bg-white hover:border-gray-200 transition-colors">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-black text-sm text-binusDark">${order.id}</span>
+                                <span class="bg-green-100 text-green-700 text-[10px] font-black px-2 py-1 rounded uppercase tracking-wider">Completed</span>
+                            </div>
+                            <p class="text-xs text-gray-500 font-medium mb-2"><i class="fa-regular fa-calendar mr-1"></i> ${order.date}</p>
+                            <div class="text-xs font-bold text-gray-600 line-clamp-1 mb-2">${order.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</div>
+                            <p class="font-black text-binusDark text-sm">Total: Rp ${order.total.toLocaleString('id-ID')}</p>
+                        </div>
+                    `).join('');
+                }
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
+</body>
+</html>
